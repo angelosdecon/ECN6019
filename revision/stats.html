@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision workouts – usage</title>
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+  main { max-width: 720px; }
+  table.st { border-collapse: collapse; width: 100%; margin: 8px 0 18px; font-size: 15px; }
+  table.st th, table.st td { border-bottom: 1px solid #e3e3e3; padding: 6px 8px; text-align: left; }
+  table.st td.num, table.st th.num { text-align: right; }
+</style>
+</head>
+<body>
+  <div class="band"><div><div class="brand">Revision workouts: usage</div><div class="sub">Anonymous counts only: no names, no answers</div></div></div>
+  <main id="view"><p class="muted">Loading…</p></main>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/lib/firebase-app-compat.js"></script>
+  <script src="../shared/lib/firebase-firestore-compat.js"></script>
+  <script src="js/lib.js?v=1"></script>
+  <script src="js/port_l7.js?v=1"></script>
+  <script src="js/port_l8.js?v=1"></script>
+  <script src="js/w1.js?v=1"></script><script src="js/w3.js?v=1"></script><script src="js/w4.js?v=1"></script><script src="js/w5.js?v=1"></script>
+  <script src="js/w6.js?v=1"></script><script src="js/w7.js?v=1"></script><script src="js/w8.js?v=1"></script><script src="js/w9.js?v=1"></script>
+  <script>
+  (function () {
+    const cfg = window.BIASLAB_CONFIG || {}, view = document.getElementById("view");
+    function gate() {
+      view.innerHTML = `<h2>Passcode</h2><div class="rule"></div><input id="pc" type="password" style="font-size:18px;padding:8px"> <button class="primary" id="go">Open</button>`;
+      document.getElementById("go").onclick = () => { if (document.getElementById("pc").value === cfg.passcode) { sessionStorage.setItem("rev-stats", "1"); show(); } };
+    }
+    function show() {
+      firebase.initializeApp(cfg.firebase);
+      firebase.firestore().collection("sessions").doc("revision").onSnapshot((s) => {
+        const d = s.exists ? s.data() : {}, day = d.day || {}, st = d.started || {}, fi = d.finished || {};
+        const days = Object.keys(day).sort().reverse();
+        view.innerHTML = `<div class="kpis"><div class="kpi"><div class="v">${d.devices || 0}</div><div class="l">devices (≈ students)</div></div>
+          <div class="kpi"><div class="v">${d.visits || 0}</div><div class="l">visits</div></div>
+          <div class="kpi"><div class="v">${Object.values(fi).reduce((a, b) => a + b, 0)}</div><div class="l">workouts finished</div></div></div>
+          <h3>Workouts</h3><table class="st"><tr><th>Workout</th><th class="num">Started</th><th class="num">Finished</th></tr>
+          ${REV.list.map((w) => `<tr><td>${w.week}: ${w.title}</td><td class="num">${st[w.id] || 0}</td><td class="num">${fi[w.id] || 0}</td></tr>`).join("")}</table>
+          <h3>Visits per day</h3><table class="st"><tr><th>Day</th><th class="num">Visits</th></tr>${days.map((k) => `<tr><td>${k}</td><td class="num">${day[k]}</td></tr>`).join("") || "<tr><td>No visits yet</td><td></td></tr>"}</table>
+          <p class="small muted">A device is counted once, the first time it opens the page (a student using a phone and a laptop counts twice).</p>`;
+      });
+    }
+    sessionStorage.getItem("rev-stats") ? show() : gate();
+  })();
+  </script>
+</body>
+</html>
