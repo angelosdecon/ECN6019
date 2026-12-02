@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Week 9: Game theory II</title>
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+  .opts { display: grid; gap: 10px; margin: 12px 0; }
+  .opt { font-size: 19px; padding: 14px; text-align: left; border-radius: 12px; }
+  .opt.right { background: #e3f4ea; border-color: var(--ok); color: #1e6b3d; font-weight: 700; }
+  .opt.wrong { background: #fbe6e3; border-color: var(--warn); color: var(--warn); font-weight: 700; }
+  .opt.dim { opacity: 0.45; }
+  .known { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e5d39a; }
+  .known ul { margin: 4px 0 0; padding-left: 18px; }
+  .hintbtn { margin: 4px 0 2px; }
+  .hint { background: #fff8e0; border: 1px solid #f0dc9c; border-radius: 10px; padding: 10px 12px; font-size: 15px; margin: 6px 0; }
+  .egraph { width: 100%; max-width: 380px; height: auto; display: block; margin: 6px auto 2px; font-family: inherit; }
+  .okcard { background: #eef8f2; border-color: #bfe3cc; }
+  .nocard { background: #fdf1ef; border-color: #f2c9c2; }
+  .card p { margin: 8px 0 0; }
+  .chip.cur { background: var(--yellow); color: #333; }
+  .chip.okc { background: var(--ok); color: #fff; }
+  .chip.noc { background: var(--warn); color: #fff; }
+  .p1 { color: var(--blue); font-weight: 600; }
+  .p2 { color: #c4621a; font-weight: 600; }
+  table.pm { border-collapse: separate; border-spacing: 5px; margin: 6px auto; }
+  table.pm th { font-size: 13px; font-weight: 600; padding: 2px 4px; }
+  table.pm th.p1 { text-align: right; }
+  table.pm td { padding: 0; }
+  button.cell { width: 84px; height: 54px; font-size: 19px; padding: 0; border-radius: 10px; border: 2px solid var(--line); }
+  button.cell.on { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px var(--blue) inset; }
+  button.cell.ne { background: #ffe9a8; border-color: #e5b72e; }
+  button.cell.good { box-shadow: 0 0 0 3px var(--ok) inset; }
+  button.cell.bad { box-shadow: 0 0 0 3px var(--warn) inset; }
+  button.cell:disabled { color: var(--text); cursor: default; }
+  button.chosen { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); font-weight: 600; }
+  table.pay { border-collapse: collapse; margin: 8px auto; font-size: 16px; }
+  table.pay th, table.pay td { border: 1px solid #e5d39a; padding: 6px 10px; text-align: center; background: #fff; }
+  table.pay th { background: transparent; font-size: 13px; }
+  @media (max-width: 380px) { button.cell { width: 74px; height: 50px; font-size: 17px; } }
+</style>
+</head>
+<body class="student">
+  <div class="band">
+    <div><div class="brand">Week 9: Game theory II</div><div class="sub" id="modname"></div></div>
+    <div id="status" class="small muted"></div>
+  </div>
+  <main id="view"><p class="muted">Loading…</p></main>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/lib/firebase-app-compat.js"></script>
+  <script src="../shared/lib/firebase-firestore-compat.js"></script>
+  <script src="../shared/store.js"></script>
+  <script src="js/common.js?v=1"></script>
+  <script src="js/student.js?v=1"></script>
+</body>
+</html>
